@@ -1,0 +1,8 @@
+1.14.0
+
+Full list of changes here: https://gitlab.com/Atharok/BtRemote/-/releases
+
+- Some fixes related to the mouse implementation (thanks to HyperCriSiS).
+- Added a setting to show the app over the lock screen (disabled by default).
+- Updated translations.
+- Updated dependencies.
