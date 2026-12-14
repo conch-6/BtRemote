@@ -132,6 +132,10 @@
     <string name="exit_full_screen">Exit full screen</string>
     <string name="mouse_pointer_speed">Pointer speed</string>
     <string name="mouse_scroll_speed">Scroll speed</string>
+    <string name="mouse_scroll_mode">Scroll mode</string>
+    <string name="mouse_scroll_mode_info">Smooth: swipe the strip to scroll continuously. Button: hold the up/down buttons to scroll step by step.</string>
+    <string name="mouse_scroll_mode_smooth">Smooth</string>
+    <string name="mouse_scroll_mode_button">Button</string>
     <string name="invert_mouse_scrolling_direction">Invert the scrolling direction</string>
     <string name="use_the_gyroscope_to_control_the_mouse">Use the gyroscope to control the mouse</string>
     <string name="keyboard_and_input_field">Keyboard and input field</string>

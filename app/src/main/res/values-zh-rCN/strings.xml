@@ -250,6 +250,10 @@
     <string name="page_up">向上翻页</string>
     <string name="page_down">向下翻页</string>
     <string name="mouse_scroll_speed">滚动速度</string>
+    <string name="mouse_scroll_mode">滚动模式</string>
+    <string name="mouse_scroll_mode_info">平滑模式：在滚动区域滑动即可连续滚动。按键模式：长按上/下按钮逐级滚动。</string>
+    <string name="mouse_scroll_mode_smooth">平滑模式</string>
+    <string name="mouse_scroll_mode_button">按键模式</string>
     <string name="show_remote_buttons_in_notification">在通知中显示遥控按钮</string>
     <string name="keyboard_arabic">阿拉伯语</string>
 </resources>

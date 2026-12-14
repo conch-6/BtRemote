@@ -472,6 +472,7 @@ private fun NavigationLayout(
                 MousePadLayout(
                     mouseSpeed = remoteSettings.mouseSpeed,
                     scrollSpeed = remoteSettings.mouseScrollSpeed,
+                    mouseScrollMode = remoteSettings.mouseScrollMode,
                     shouldInvertMouseScrollingDirection = remoteSettings.shouldInvertMouseScrollingDirection,
                     useGyroscope = remoteSettings.useGyroscope,
                     sendMouseInput = sendMouseKeyReport,

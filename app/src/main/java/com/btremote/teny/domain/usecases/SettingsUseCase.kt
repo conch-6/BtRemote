@@ -1,6 +1,7 @@
 package com.btremote.teny.domain.usecases
 
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.VolumePhysicalButtonAction
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.btremote.teny.domain.entities.settings.AppearanceSettings
@@ -43,6 +44,10 @@ class SettingsUseCase(private val dataStoreRepository: DataStoreRepository) {
 
     suspend fun saveMouseScrollSpeed(scrollSpeed: Float) {
         dataStoreRepository.saveMouseScrollSpeed(scrollSpeed)
+    }
+
+    suspend fun saveMouseScrollMode(mode: MouseScrollMode) {
+        dataStoreRepository.saveMouseScrollMode(mode)
     }
 
     suspend fun saveInvertMouseScrollingDirection(invertScrollingDirection: Boolean) {

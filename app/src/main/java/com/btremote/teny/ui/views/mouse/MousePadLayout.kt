@@ -32,13 +32,16 @@ import com.btremote.teny.R
 import com.btremote.teny.common.utils.AppIcons
 import com.btremote.teny.common.utils.Ref
 import com.btremote.teny.domain.entities.remoteInput.MouseAction
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.ui.components.DefaultElevatedCard
 import com.btremote.teny.ui.components.customButtons.EmptySurfaceButton
+import com.btremote.teny.ui.components.customButtons.IconHoldButton
 
 @Composable
 fun MousePadLayout(
     mouseSpeed: Float,
     scrollSpeed: Float,
+    mouseScrollMode: MouseScrollMode,
     shouldInvertMouseScrollingDirection: Boolean,
     useGyroscope: Boolean,
     sendMouseInput: (MouseAction, Float, Float, Float) -> Unit,
@@ -97,15 +100,26 @@ fun MousePadLayout(
                 color = MaterialTheme.colorScheme.outline
             )
 
-            ScrollWheelLayout(
-                scrollSpeed = scrollSpeed,
-                sendMouseScroll = {
-                    val mouseWheel = it * if(shouldInvertMouseScrollingDirection) -1f else 1f
-                    sendMouseInput(mouseAction.value, 0f, 0f, mouseWheel)
-                },
-                modifier = Modifier
-                    .weight(0.15f)
-            )
+            when(mouseScrollMode) {
+                MouseScrollMode.SMOOTH -> ScrollWheelLayout(
+                    scrollSpeed = scrollSpeed,
+                    sendMouseScroll = {
+                        val mouseWheel = it * if(shouldInvertMouseScrollingDirection) -1f else 1f
+                        sendMouseInput(mouseAction.value, 0f, 0f, mouseWheel)
+                    },
+                    modifier = Modifier
+                        .weight(0.15f)
+                )
+                MouseScrollMode.BUTTON -> ScrollMouseButtonsLayout(
+                    scrollSpeed = scrollSpeed,
+                    sendMouseScroll = {
+                        val mouseWheel = it * if(shouldInvertMouseScrollingDirection) -1f else 1f
+                        sendMouseInput(mouseAction.value, 0f, 0f, mouseWheel)
+                    },
+                    modifier = Modifier
+                        .weight(0.15f)
+                )
+            }
         }
 
         HorizontalDivider(
@@ -259,3 +273,50 @@ private fun ScrollWheelLayout(
         }
     }
 }
+
+// ---- Scroll Up/Down hold buttons (classic button mode, restored from upstream) ----
+
+@Composable
+private fun ScrollMouseButtonsLayout(
+    scrollSpeed: Float,
+    sendMouseScroll: (Float) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        IconHoldButton(
+            image = AppIcons.MouseScrollUp,
+            contentDescription = stringResource(id = R.string.mouse_wheel_up),
+            onHold = {
+                sendMouseScroll(1f)
+            },
+            onRelease = {
+                sendMouseScroll(0f)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(0.5f)
+                .padding(bottom = dimensionResource(id = R.dimen.padding_min)),
+            durationBetweenRepeatsInMillis = getScrollDurationBetweenRepeats(scrollSpeed),
+            shape = RoundedCornerShape(topEnd = dimensionResource(id = R.dimen.card_corner_radius))
+        )
+
+        IconHoldButton(
+            image = AppIcons.MouseScrollDown,
+            contentDescription = stringResource(id = R.string.mouse_wheel_down),
+            onHold = {
+                sendMouseScroll(-1f)
+            },
+            onRelease = {
+                sendMouseScroll(0f)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(0.5f)
+                .padding(top = dimensionResource(id = R.dimen.padding_min)),
+            durationBetweenRepeatsInMillis = getScrollDurationBetweenRepeats(scrollSpeed),
+            shape = RectangleShape
+        )
+    }
+}
+
+private fun getScrollDurationBetweenRepeats(speed: Float): Long = speed.takeIf { it > 0f }?.let { (100f / it).toLong().coerceIn(16L, 200L) } ?: 100L

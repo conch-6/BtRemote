@@ -3,6 +3,7 @@ package com.btremote.teny.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.VolumePhysicalButtonAction
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.btremote.teny.domain.entities.settings.AppearanceSettings
@@ -46,6 +47,10 @@ class SettingsViewModel(
 
     fun saveMouseScrollSpeed(scrollSpeed: Float) = viewModelScope.launch {
         useCase.saveMouseScrollSpeed(scrollSpeed)
+    }
+
+    fun saveMouseScrollMode(mode: MouseScrollMode) = viewModelScope.launch {
+        useCase.saveMouseScrollMode(mode)
     }
 
     fun saveInvertMouseScrollingDirection(invertScrollingDirection: Boolean) = viewModelScope.launch {

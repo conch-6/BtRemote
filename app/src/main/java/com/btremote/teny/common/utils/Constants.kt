@@ -1,6 +1,7 @@
 package com.btremote.teny.common.utils
 
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.btremote.teny.domain.entities.settings.ThemeEntity
 
@@ -22,6 +23,7 @@ const val DEFAULT_USE_FULL_SCREEN: Boolean = false
 // ---- Mouse ----
 const val DEFAULT_MOUSE_SPEED: Float = 1f
 const val DEFAULT_MOUSE_SCROLL_SPEED: Float = 1f
+val DEFAULT_MOUSE_SCROLL_MODE: MouseScrollMode = MouseScrollMode.SMOOTH
 const val DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION: Boolean = false
 const val DEFAULT_USE_GYROSCOPE: Boolean = false
 const val TAP_DURATION_MAX: Long = 200L

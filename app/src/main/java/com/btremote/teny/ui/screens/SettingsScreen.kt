@@ -51,6 +51,7 @@ import com.btremote.teny.common.utils.SOURCE_CODE_LINK
 import com.btremote.teny.common.utils.WEB_SITE_LINK
 import com.btremote.teny.common.utils.isDynamicColorsAvailable
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.VolumePhysicalButtonAction
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.btremote.teny.domain.entities.settings.AppearanceSettings
@@ -311,6 +312,21 @@ fun SettingsScreen(
                     settingsViewModel.saveMouseScrollSpeed(it)
                 },
                 title = stringResource(id = R.string.mouse_scroll_speed),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = horizontalPadding,
+                        vertical = verticalPadding
+                    )
+            )
+
+            SettingsListDialog(
+                title = R.string.mouse_scroll_mode,
+                dialogMessage = stringResource(id = R.string.mouse_scroll_mode_info),
+                value = remoteSettings.mouseScrollMode,
+                onValueChange = { settingsViewModel.saveMouseScrollMode(it) },
+                items = MouseScrollMode.entries.toList(),
+                convertValueToString = { context.getString(it.label) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(

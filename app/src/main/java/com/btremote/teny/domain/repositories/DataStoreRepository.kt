@@ -1,6 +1,7 @@
 package com.btremote.teny.domain.repositories
 
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.VolumePhysicalButtonAction
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.btremote.teny.domain.entities.settings.AppearanceSettings
@@ -30,6 +31,8 @@ interface DataStoreRepository {
     suspend fun saveMouseSpeed(mouseSpeed: Float)
 
     suspend fun saveMouseScrollSpeed(scrollSpeed: Float)
+
+    suspend fun saveMouseScrollMode(mode: MouseScrollMode)
 
     suspend fun saveInvertMouseScrollingDirection(invertScrollingDirection: Boolean)
 

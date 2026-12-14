@@ -1,6 +1,7 @@
 package com.btremote.teny.domain.entities.settings
 
 import com.btremote.teny.common.utils.DEFAULT_KEYBOARD_LANGUAGE
+import com.btremote.teny.common.utils.DEFAULT_MOUSE_SCROLL_MODE
 import com.btremote.teny.common.utils.DEFAULT_MOUSE_SCROLL_SPEED
 import com.btremote.teny.common.utils.DEFAULT_MOUSE_SPEED
 import com.btremote.teny.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
@@ -13,6 +14,7 @@ import com.btremote.teny.common.utils.DEFAULT_USE_GYROSCOPE
 import com.btremote.teny.common.utils.DEFAULT_USE_MINIMALIST_REMOTE
 import com.btremote.teny.common.utils.USE_MOUSE_NAVIGATION_BY_DEFAULT
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.VolumePhysicalButtonAction
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 
@@ -20,6 +22,7 @@ data class RemoteSettings(
     // ---- Mouse ----
     val mouseSpeed: Float = DEFAULT_MOUSE_SPEED,
     val mouseScrollSpeed: Float = DEFAULT_MOUSE_SCROLL_SPEED,
+    val mouseScrollMode: MouseScrollMode = DEFAULT_MOUSE_SCROLL_MODE,
     val shouldInvertMouseScrollingDirection: Boolean = DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION,
     val useGyroscope: Boolean = DEFAULT_USE_GYROSCOPE,
 

@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.btremote.teny.common.extensions.dataStore
 import com.btremote.teny.common.utils.DEFAULT_KEYBOARD_LANGUAGE
+import com.btremote.teny.common.utils.DEFAULT_MOUSE_SCROLL_MODE
 import com.btremote.teny.common.utils.DEFAULT_MOUSE_SCROLL_SPEED
 import com.btremote.teny.common.utils.DEFAULT_MOUSE_SPEED
 import com.btremote.teny.common.utils.DEFAULT_MUST_CLEAR_INPUT_FIELD
@@ -25,6 +26,7 @@ import com.btremote.teny.common.utils.DEFAULT_USE_MINIMALIST_REMOTE
 import com.btremote.teny.common.utils.USE_MOUSE_NAVIGATION_BY_DEFAULT
 import com.btremote.teny.common.utils.isDynamicColorsAvailable
 import com.btremote.teny.domain.entities.RemoteNavigationEntity
+import com.btremote.teny.domain.entities.remoteInput.MouseScrollMode
 import com.btremote.teny.domain.entities.remoteInput.VolumePhysicalButtonAction
 import com.btremote.teny.domain.entities.remoteInput.keyboard.KeyboardLanguage
 import com.btremote.teny.domain.entities.settings.AppearanceSettings
@@ -47,6 +49,7 @@ class SettingsDataStore(private val context: Context) {
 
         private const val MOUSE_SPEED_KEY = "mouse_speed_key"
         private const val MOUSE_SCROLL_SPEED_KEY = "mouse_scroll_speed_key"
+        private const val MOUSE_SCROLL_MODE_KEY = "mouse_scroll_mode_key"
         private const val INVERT_MOUSE_SCROLLING_DIRECTION_KEY = "invert_mouse_scrolling_direction_key"
         private const val USE_GYROSCOPE_KEY = "use_gyroscope_key"
         private const val KEYBOARD_LANGUAGE = "keyboard_language"
@@ -75,6 +78,7 @@ class SettingsDataStore(private val context: Context) {
     private val useFullScreenKey = booleanPreferencesKey(FULL_SCREEN_KEY)
     private val mouseSpeedKey = floatPreferencesKey(MOUSE_SPEED_KEY)
     private val mouseScrollSpeedKey = floatPreferencesKey(MOUSE_SCROLL_SPEED_KEY)
+    private val mouseScrollModeKey = stringPreferencesKey(MOUSE_SCROLL_MODE_KEY)
     private val invertMouseScrollingDirectionKey = booleanPreferencesKey(INVERT_MOUSE_SCROLLING_DIRECTION_KEY)
     private val useGyroscopeKey = booleanPreferencesKey(USE_GYROSCOPE_KEY)
     private val keyboardLanguageKey = stringPreferencesKey(KEYBOARD_LANGUAGE)
@@ -153,6 +157,11 @@ class SettingsDataStore(private val context: Context) {
                 // ---- Mouse ----
                 mouseSpeed = preferences[mouseSpeedKey] ?: DEFAULT_MOUSE_SPEED,
                 mouseScrollSpeed = preferences[mouseScrollSpeedKey] ?: DEFAULT_MOUSE_SCROLL_SPEED,
+                mouseScrollMode = try {
+                    MouseScrollMode.valueOf(preferences[mouseScrollModeKey] ?: DEFAULT_MOUSE_SCROLL_MODE.name)
+                } catch (_: IllegalArgumentException) {
+                    DEFAULT_MOUSE_SCROLL_MODE
+                },
                 shouldInvertMouseScrollingDirection = preferences[invertMouseScrollingDirectionKey] ?: DEFAULT_SHOULD_INVERT_MOUSE_SCROLLING_DIRECTION,
                 useGyroscope = preferences[useGyroscopeKey] ?: DEFAULT_USE_GYROSCOPE,
 
@@ -199,6 +208,12 @@ class SettingsDataStore(private val context: Context) {
     suspend fun saveMouseScrollSpeed(scrollSpeed: Float) {
         context.dataStore.edit {
             it[mouseScrollSpeedKey] = scrollSpeed
+        }
+    }
+
+    suspend fun saveMouseScrollMode(mode: MouseScrollMode) {
+        context.dataStore.edit {
+            it[mouseScrollModeKey] = mode.name
         }
     }
 
