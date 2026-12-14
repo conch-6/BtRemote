@@ -12,6 +12,7 @@
     <locale android:name="fil"/>
     <locale android:name="fr"/>
     <locale android:name="iw"/>
+    <locale android:name="ja"/>
     <locale android:name="nl"/>
     <locale android:name="pl"/>
     <locale android:name="pt-BR"/>

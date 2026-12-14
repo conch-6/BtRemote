@@ -26,7 +26,9 @@ import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,6 +81,7 @@ fun SettingsScreen(
         .remoteSettingsFlow.collectAsStateWithLifecycle(RemoteSettings())
 
     // Advanced Options
+    val showAppOverLockScreen: Boolean by settingsViewModel.showAppOverLockScreenFlow.collectAsStateWithLifecycle(initialValue = false)
     val showRemoteButtonsInNotification: Boolean by settingsViewModel.showRemoteButtonsInNotificationFlow.collectAsStateWithLifecycle(initialValue = false)
     val hideBluetoothActivationButton: Boolean by settingsViewModel.hideBluetoothActivationButtonFlow.collectAsStateWithLifecycle(initialValue = false)
 
@@ -290,8 +293,10 @@ fun SettingsScreen(
 
             SettingsSlider(
                 value = remoteSettings.mouseSpeed,
-                onValueChange = { settingsViewModel.saveMouseSpeed(it.round(2)) },
-                info = stringResource(id = R.string.mouse_pointer_speed) + " (x${remoteSettings.mouseSpeed})",
+                onValueChangeFinished = {
+                    settingsViewModel.saveMouseSpeed(it)
+                },
+                title = stringResource(id = R.string.mouse_pointer_speed),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -302,8 +307,10 @@ fun SettingsScreen(
 
             SettingsSlider(
                 value = remoteSettings.mouseScrollSpeed,
-                onValueChange = { settingsViewModel.saveMouseScrollSpeed(it.round(2)) },
-                info = stringResource(id = R.string.mouse_scroll_speed) + " (x${remoteSettings.mouseScrollSpeed})",
+                onValueChangeFinished = {
+                    settingsViewModel.saveMouseScrollSpeed(it)
+                },
+                title = stringResource(id = R.string.mouse_scroll_speed),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -430,6 +437,19 @@ fun SettingsScreen(
                 text = stringResource(id = R.string.advanced_options),
                 icon = AppIcons.Settings,
                 iconDescription = stringResource(id = R.string.advanced_options),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = horizontalPadding,
+                        vertical = verticalPadding
+                    )
+            )
+
+            SettingsSwitch(
+                primaryText = stringResource(id = R.string.setting_show_over_lock_screen_title),
+                secondaryText = stringResource(id = R.string.setting_show_over_lock_screen_summary),
+                checked = showAppOverLockScreen,
+                onCheckedChange = { settingsViewModel.saveShowAppOverLockScreen(it) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -706,22 +726,42 @@ private fun SettingsSwitch(
 @Composable
 private fun SettingsSlider(
     value: Float,
-    onValueChange: (Float) -> Unit,
-    info: String,
+    onValueChangeFinished: (Float) -> Unit,
+    title: String,
     modifier: Modifier = Modifier
 ) {
+    val titleState = remember { mutableStateOf("$title (x$value)") }
+
+    val sliderState = rememberSliderState(
+        value = value,
+        steps = 18,
+        trackRange = 0.25f..5f
+    )
+
+    LaunchedEffect(value) {
+        if (sliderState.value != value) {
+            titleState.value = "$title (x$value)"
+            sliderState.value = value
+        }
+    }
+
     Column(
         modifier = modifier
     ) {
         TextNormal(
-            text = info,
+            text = titleState.value,
             modifier = Modifier.fillMaxWidth().padding(bottom = dimensionResource(R.dimen.padding_small))
         )
+
         Slider(
-            value = value,
-            onValueChange = onValueChange,
-            valueRange = 0.25f..5f,
-            steps = 18
+            state = sliderState,
+            onValueChange = {
+                titleState.value = "$title (x$it)"
+                sliderState.value = it
+            },
+            onValueChangeFinished = {
+                onValueChangeFinished(sliderState.value)
+            }
         )
     }
 }

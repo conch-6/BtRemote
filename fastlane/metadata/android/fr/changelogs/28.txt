@@ -1,0 +1,8 @@
+1.14.0
+
+Liste complète des modifications : https://gitlab.com/Atharok/BtRemote/-/releases
+
+- Quelques corrections concernant l'implémentation de la souris (merci à HyperCriSiS).
+- Ajout d'une option dans les paramètres permettant d'afficher l'application au-dessus de l'écran de verrouillage (désactivée par défaut).
+- Mise à jour des traductions.
+- Mise à jour des dépendances.

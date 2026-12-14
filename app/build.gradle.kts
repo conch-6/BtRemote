@@ -7,15 +7,17 @@ plugins {
 android {
     namespace = "com.btremote.teny"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
         applicationId = "com.btremote.teny"
         minSdk = 28
         targetSdk = 37
-        versionCode = 27
-        versionName = "1.13.0"
+        versionCode = 28
+        versionName = "1.14.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
