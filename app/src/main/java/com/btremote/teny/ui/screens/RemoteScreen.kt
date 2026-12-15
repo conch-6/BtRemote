@@ -276,6 +276,7 @@ private fun StatelessRemoteScreen(
             RemoteLandscapeView(
                 remoteLayout = remoteLayout,
                 navigationLayout = navigationLayout,
+                isFullscreen = isFullscreen,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
@@ -300,6 +301,7 @@ private fun StatelessRemoteScreen(
 private fun RemoteLandscapeView(
     remoteLayout: @Composable () -> Unit,
     navigationLayout: @Composable () -> Unit,
+    isFullscreen: Boolean,
     modifier: Modifier = Modifier
 ) {
     var rowSize by remember { mutableStateOf(Size.Zero) }
@@ -309,24 +311,34 @@ private fun RemoteLandscapeView(
             rowSize = layoutCoordinates.size.toSize() },
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
+        // In fullscreen the navigation pad takes the whole screen; the remote buttons are hidden.
         Box(
             modifier = Modifier
-                .widthIn(max = with(LocalDensity.current) { (0.5f * rowSize.width).toDp() })
-                .align(Alignment.CenterVertically)
-                .padding(
-                    start = dimensionResource(id = R.dimen.padding_large),
-                    top = dimensionResource(id = R.dimen.padding_large),
-                    bottom = dimensionResource(id = R.dimen.padding_large)
-                ),
+                .then(
+                    if (isFullscreen) {
+                        Modifier.fillMaxSize()
+                    } else {
+                        Modifier
+                            .widthIn(max = with(LocalDensity.current) { (0.5f * rowSize.width).toDp() })
+                            .padding(
+                                start = dimensionResource(id = R.dimen.padding_large),
+                                top = dimensionResource(id = R.dimen.padding_large),
+                                bottom = dimensionResource(id = R.dimen.padding_large)
+                            )
+                    }
+                )
+                .align(Alignment.CenterVertically),
         ) {
             navigationLayout()
         }
 
-        Box(
-            modifier = Modifier.align(Alignment.CenterVertically),
-            contentAlignment = Alignment.Center
-        ) {
-            remoteLayout()
+        if (!isFullscreen) {
+            Box(
+                modifier = Modifier.align(Alignment.CenterVertically),
+                contentAlignment = Alignment.Center
+            ) {
+                remoteLayout()
+            }
         }
     }
 }
