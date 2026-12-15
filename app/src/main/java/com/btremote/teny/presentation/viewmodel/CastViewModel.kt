@@ -80,7 +80,7 @@ class CastViewModel(
         try {
             dataStoreRepository.saveCastSettings(settings)
         } catch (e: Exception) {
-            _castResult.value = CastResult.Error("保存设置失败：${e.localizedMessage}")
+            _castResult.value = CastResult.Error(CastError.SAVE_SETTINGS_FAILED, e.localizedMessage)
         }
     }
 
@@ -135,12 +135,12 @@ class CastViewModel(
             if (_isSearching.value) {
                 _discoveredDevices.value = devices
                 if (devices.isEmpty()) {
-                    _castResult.value = CastResult.Error("未找到 DLNA/UPnP 设备")
+                    _castResult.value = CastResult.Error(CastError.NO_DEVICE_FOUND)
                 }
             }
         } catch (e: Exception) {
             if (_isSearching.value) {
-                _castResult.value = CastResult.Error("搜索设备失败：${e.localizedMessage}")
+                _castResult.value = CastResult.Error(CastError.DISCOVERY_FAILED, e.localizedMessage)
             }
         } finally {
             _isSearching.value = false
@@ -155,12 +155,12 @@ class CastViewModel(
                 _castResult.value = if (result.isSuccess) {
                     CastResult.Success
                 } else {
-                    CastResult.Error(result.exceptionOrNull()?.localizedMessage ?: "投屏失败")
+                    CastResult.Error(CastError.CAST_FAILED, result.exceptionOrNull()?.localizedMessage)
                 }
             }
         } catch (e: Exception) {
             if (_isSearching.value) {
-                _castResult.value = CastResult.Error(e.localizedMessage ?: "投屏失败")
+                _castResult.value = CastResult.Error(CastError.CAST_FAILED, e.localizedMessage)
             }
         } finally {
             _isSearching.value = false
@@ -174,8 +174,16 @@ class CastViewModel(
         }
     }
 
+    /** Error categories; the localized message is resolved in the UI layer. */
+    enum class CastError {
+        SAVE_SETTINGS_FAILED,
+        NO_DEVICE_FOUND,
+        DISCOVERY_FAILED,
+        CAST_FAILED
+    }
+
     sealed class CastResult {
         data object Success : CastResult()
-        data class Error(val message: String) : CastResult()
+        data class Error(val error: CastError, val detail: String? = null) : CastResult()
     }
 }

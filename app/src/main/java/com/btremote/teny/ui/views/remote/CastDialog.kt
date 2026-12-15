@@ -190,10 +190,26 @@ private fun CastDialogsLayer(
                     },
                     onDismissRequest = { castViewModel.clearCastResult() },
                     dialogTitle = stringResource(R.string.cast_failed_title),
-                    dialogText = result.message
+                    dialogText = castErrorText(result)
                 )
             }
         }
+    }
+}
+
+/** Resolves a cast error into a localized message, appending the raw detail when present. */
+@Composable
+private fun castErrorText(error: CastViewModel.CastResult.Error): String {
+    val unknown = stringResource(R.string.cast_error_unknown)
+    return when (error.error) {
+        CastViewModel.CastError.SAVE_SETTINGS_FAILED ->
+            stringResource(R.string.cast_error_save_settings_failed, error.detail ?: unknown)
+        CastViewModel.CastError.NO_DEVICE_FOUND ->
+            stringResource(R.string.cast_error_no_device_found)
+        CastViewModel.CastError.DISCOVERY_FAILED ->
+            stringResource(R.string.cast_error_discovery_failed, error.detail ?: unknown)
+        CastViewModel.CastError.CAST_FAILED ->
+            stringResource(R.string.cast_error_cast_failed, error.detail ?: unknown)
     }
 }
 

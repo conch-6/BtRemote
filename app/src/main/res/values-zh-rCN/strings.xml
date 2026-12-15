@@ -223,6 +223,11 @@
     <string name="reselect_device">重新选择设备</string>
     <string name="cast_success_message">已开始投屏</string>
     <string name="cast_failed_title">投屏失败</string>
+    <string name="cast_error_save_settings_failed">保存设置失败：%1$s</string>
+    <string name="cast_error_no_device_found">未找到 DLNA/UPnP 设备</string>
+    <string name="cast_error_discovery_failed">搜索设备失败：%1$s</string>
+    <string name="cast_error_cast_failed">投屏失败：%1$s</string>
+    <string name="cast_error_unknown">未知错误</string>
     <string name="add">添加</string>
     <string name="cancel">取消</string>
     <string name="ok">确定</string>
@@ -254,6 +259,8 @@
     <string name="mouse_scroll_mode_info">平滑模式：在滚动区域滑动即可连续滚动。按键模式：长按上/下按钮逐级滚动。</string>
     <string name="mouse_scroll_mode_smooth">平滑模式</string>
     <string name="mouse_scroll_mode_button">按键模式</string>
+    <string name="setting_show_over_lock_screen_title">在锁屏上显示应用</string>
+    <string name="setting_show_over_lock_screen_summary">让应用保持可见，无需解锁设备即可操作。</string>
     <string name="show_remote_buttons_in_notification">在通知中显示遥控按钮</string>
     <string name="keyboard_arabic">阿拉伯语</string>
 </resources>
