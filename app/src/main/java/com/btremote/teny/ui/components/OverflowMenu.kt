@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.btremote.teny.R
@@ -25,14 +26,18 @@ private fun OverflowMenu(
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
-    item { showMenu = !showMenu }
+    // Wrap the trigger and the menu in a Box that hugs the button, so the
+    // DropdownMenu anchors right below it instead of the window's default spot.
+    Box {
+        item { showMenu = !showMenu }
 
-    DropdownMenu(
-        expanded = showMenu,
-        onDismissRequest = { showMenu = false },
-        containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(surfaceElevationHigh())
-    ) {
-        content { showMenu = false }
+        DropdownMenu(
+            expanded = showMenu,
+            onDismissRequest = { showMenu = false },
+            containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(surfaceElevationHigh())
+        ) {
+            content { showMenu = false }
+        }
     }
 }
 
