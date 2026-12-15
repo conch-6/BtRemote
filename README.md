@@ -1,6 +1,6 @@
-# 新增了触摸板全屏化功能，原版的触摸板太小了，更改了应用包名，其他一切不变
+# 新增触摸板全屏化、滚轮模式、投屏、横屏全屏适配；已合并上游 1.14.0，应用包名已更改
 
-## We added a full-screen mode for the trackpad — the old one was way too small. Also changed the app package name. Everything else is the same.
+## Added a full-screen trackpad, scroll modes, DLNA casting and landscape fullscreen support. Upstream 1.14.0 merged; app package name changed.
 
 
 
@@ -12,9 +12,9 @@
 
 <div align="center"><h4>An Android app that turns your smartphone into a Bluetooth remote for Android TV.</h4></div>
 
-你可以直接从[github](https://github.com/conch-6/BtRemote/releases/tag/1.13.0)下载 APK 文件。
+你可以直接从[github](https://github.com/conch-6/BtRemote/releases/tag/1.14.2)下载 APK 文件。
 
-You may also download the APK directly from [github](https://github.com/conch-6/BtRemote/releases/tag/1.13.0).
+You may also download the APK directly from [github](https://github.com/conch-6/BtRemote/releases/tag/1.14.2).
 
 [![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](https://www.gnu.org/licenses/gpl-3.0)
 <details open>
