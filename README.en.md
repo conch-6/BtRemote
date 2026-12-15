@@ -6,6 +6,8 @@
 
 Added a full-screen trackpad, scroll modes, DLNA casting and landscape fullscreen support. Upstream 1.14.0 merged; app package name changed.
 
+This project is a fork of the original [BT Remote (GitLab: Atharok/BtRemote)](https://gitlab.com/Atharok/BtRemote). Thanks to the original author.
+
 You may also download the APK directly from [GitHub](https://github.com/conch-6/BtRemote/releases/tag/1.14.2).
 
 [中文](README.md) | [English](README.en.md)

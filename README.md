@@ -6,6 +6,8 @@
 
 新增触摸板全屏化、滚轮模式、投屏、横屏全屏适配；已合并上游 1.14.0，应用包名已更改。
 
+本项目复刻自原仓库 [BT Remote（GitLab: Atharok/BtRemote）](https://gitlab.com/Atharok/BtRemote)，在此感谢原作者。
+
 你可以直接从 [GitHub](https://github.com/conch-6/BtRemote/releases/tag/1.14.2) 下载 APK 文件。
 
 [中文](README.md) | [English](README.en.md)
